@@ -115,6 +115,8 @@ class KeyboardJog(QObject):
 		elif event_type == QEvent.Type.FocusOut:
 			self._handle_focus_out(source)
 		elif event_type == QEvent.Type.KeyPress:
+			if self._handle_mdi_history_key(source, event):
+				return True
 			if self._handle_key_press(event):
 				return True
 		elif event_type == QEvent.Type.KeyRelease:
@@ -142,6 +144,39 @@ class KeyboardJog(QObject):
 	def _handle_focus_out(self, source):
 		if self.window.kb_jog_focus and isinstance(source, self.JOG_DISABLE_TYPES):
 			self._set_ui_jog_enabled(self._keyboard_jog_state)
+
+	def _handle_mdi_history_key(self, source, event):
+		"""Up/Down arrows in mdi_command_le step through mdi_history_lw
+		(doskey/shell style). Skipped whenever the arrows should jog instead."""
+		if event.key() not in (Qt.Key.Key_Up, Qt.Key.Key_Down):
+			return False
+		if source.objectName() != 'mdi_command_le':
+			return False
+		if 'mdi_history_lw' not in self.window.child_names:
+			return False
+		# keyboard jog checkbox is on, arrows jog
+		if self.window.kb_jog_cb_enabled:
+			return False
+		# ctrl + arrow jogs when control keyboard jogging is enabled
+		if (self.window.kb_jog_ctrl_enabled and
+			event.modifiers() & Qt.KeyboardModifier.ControlModifier):
+			return False
+
+		mdi_list = self.window.mdi_history_lw
+		count = mdi_list.count()
+		if count == 0:
+			return True
+
+		# no current row means we are past the newest entry
+		row = mdi_list.currentRow()
+		if row < 0:
+			row = count
+
+		if event.key() == Qt.Key.Key_Up and row - 1 >= 0:
+			mdi_list.setCurrentRow(row - 1)
+		elif event.key() == Qt.Key.Key_Down and row + 1 < count:
+			mdi_list.setCurrentRow(row + 1)
+		return True
 
 	def _handle_key_press(self, event):
 		if self.window.probing:

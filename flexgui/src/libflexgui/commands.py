@@ -43,12 +43,21 @@ def run_mdi(parent, cmd=''):
 				parent.command.mode(emc.MODE_MDI)
 				parent.command.wait_complete()
 				parent.command.mdi(mdi_command)
+				# reset the history cursor so the next Up arrow starts at the
+				# most recent command, block signals so add_mdi is not called
+				if 'mdi_history_lw' in parent.child_names:
+					parent.mdi_history_lw.blockSignals(True)
+					parent.mdi_history_lw.clearSelection()
+					parent.mdi_history_lw.setCurrentRow(-1)
+					parent.mdi_history_lw.blockSignals(False)
 	else:
 		title = 'Operator Error'
 		msg = 'No MDI command was found!'
 		dialogs.error_msg_ok(parent, title, msg)
 
 def add_mdi(parent): # when you click on the mdi history list widget
+	if parent.mdi_history_lw.currentItem() is None: # selection was cleared
+		return
 	parent.mdi_command_le.setText(f'{parent.mdi_history_lw.currentItem().text()}')
 
 def mdi_button(parent):
