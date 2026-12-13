@@ -1,3 +1,9 @@
+flexgui (2.1.2+jake1) unstable; urgency=medium
+
+  * Local build: upstream 2.1.2 + MDI history Up/Down arrow navigation
+
+ -- Jake-B <jake-b@users.noreply.github.com>  Sun, 13 Dec 2026 14:43:27 -0500
+
 flexgui (2.1.2) unstable; urgency=medium
 
   * Map 32 bit and 64 bit HAL definitions to the correct HAL type and direction
