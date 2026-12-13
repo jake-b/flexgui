@@ -338,8 +338,9 @@ def spindle_control(parent, spindle, action, value=None):
 			rpm_override = rpm * override
 
 			# make sure the rpm is within limits
-			if min_rpm <= rpm_override <= max_rpm:
-				rpm = int(max_rpm / override)
+			if not min_rpm <= rpm_override <= max_rpm:
+				limit = max_rpm if rpm_override > max_rpm else min_rpm
+				rpm = int(limit / override) if override else int(limit)
 				sender.setValue(rpm)
 				msg = (f'RPM {rpm_override:.0f} Exceeds Spindle {spindle} Limits '
 				f'{min_rpm}-{max_rpm}')
