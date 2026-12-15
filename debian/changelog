@@ -1,3 +1,10 @@
+flexgui (2.1.2+jake2) unstable; urgency=medium
+
+  * Local build: upstream master f3b24719 (2.1.2 + statusbar and spindle
+    speed spinbox/slider fixes) + MDI history Up/Down arrow navigation
+
+ -- Jake-B <jake-b@users.noreply.github.com>  Tue, 15 Dec 2026 10:00:00 -0500
+
 flexgui (2.1.2+jake1) unstable; urgency=medium
 
   * Local build: upstream 2.1.2 + MDI history Up/Down arrow navigation
