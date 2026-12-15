@@ -105,6 +105,8 @@ key to select jog incrments in the `jog_modes_cb` combobox.
 	[FLEXGUI]
 	KB_JOG_INCREMENT = True
 
+.. _auto-jog-focus:
+
 Auto Jog Focus
 ~~~~~~~~~~~~~~
 
@@ -129,6 +131,12 @@ To enable this mode, add the following configuration to the ini file:
    the GUI using the keyboard.  Be sure that you understand how these options 
    interact with one another and with keyboard jogging.  Test your GUI's 
    keyboard jog and keyboard focus configuration thoroughly.
+
+.. warning:: Without `KB_JOG_FOCUS`, a checked `keyboard_jog_cb` sends the arrow
+   keys, Page Up and Page Down to the jog controls even while you are typing in
+   a text field, so you cannot move the cursor and the machine can jog. The
+   `mdi_command_le` history navigation (Up/Down) is also disabled while the
+   checkbox is checked.
 
 Jog Controls
 ------------

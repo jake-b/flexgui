@@ -52,6 +52,28 @@ the MDI Interface, ready for running.
 The MDI history is kept in a file named `mdi_history.txt` in the configuration
 directory.
 
+History Navigation
+~~~~~~~~~~~~~~~~~~
+
+When the `mdi_command_le` QLineEdit has focus the Up and Down arrow keys step
+through the MDI history, like the history in a shell. Up loads the previous
+command into the MDI line and Down loads the next one. This requires the
+`mdi_history_lw` QListWidget to be in the UI, and the selected entry is
+highlighted in it. After a command is run the next Up starts at the most
+recent command.
+
+The arrow keys jog instead when keyboard jogging is active, so the history is
+not available at those times. See :ref:`Keyboard Jog <keyboard-jog>`.
+
+* If the `keyboard_jog_cb` QCheckBox is checked the arrow keys jog.
+* If `KEYBOARD_JOG = True` is set in the INI file, Ctrl + Up/Down jogs and
+  Up/Down alone steps through the history.
+
+.. note:: Set `KB_JOG_FOCUS = True` in the [FLEXGUI] section. It unchecks the
+   `keyboard_jog_cb` QCheckBox while `mdi_command_le` has focus, so the arrow
+   keys always step through the history and jogging comes back when focus
+   leaves. See :ref:`Auto Jog Focus <auto-jog-focus>`.
+
 MDI Controls
 ------------
 
